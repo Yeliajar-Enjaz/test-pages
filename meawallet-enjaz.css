@@ -16,6 +16,7 @@ body {
   padding: 0;
   width: 100%;
   height: 100%;
+  overflow: hidden;
   background: transparent !important;
   font-family:
     "Inter",
@@ -115,8 +116,7 @@ body {
   position: relative;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 8px;
+  gap: 6px;
   width: 100%;
 }
 
@@ -125,43 +125,32 @@ body {
   font-weight: 500;
   color: rgba(255, 255, 255, 0.85);
   letter-spacing: 0.15px;
-  text-align: center;
 }
 
-/* 4 white rounded OTP-style PIN boxes matching Figma (48x48, 12px gap => 60px pitch, 228px visual width)
- * Input width is 268px (+40px trailing buffer) with margin-left: 40px so the 228px boxes stay centered
- * and the trailing letter-spacing after the 4th digit never triggers horizontal scroll. */
 .mea-field-input {
-  width: 268px;
-  max-width: none;
+  width: 100%;
   height: 48px;
-  margin-left: 40px;
-  padding: 0;
-  padding-left: calc(24px - 0.5ch);
-  border: none;
-  border-radius: 10px;
-  background-color: transparent;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='228' height='48' viewBox='0 0 228 48'%3E%3Crect x='0' y='0' width='48' height='48' rx='10' fill='%23FFFFFF'/%3E%3Crect x='60' y='0' width='48' height='48' rx='10' fill='%23FFFFFF'/%3E%3Crect x='120' y='0' width='48' height='48' rx='10' fill='%23FFFFFF'/%3E%3Crect x='180' y='0' width='48' height='48' rx='10' fill='%23FFFFFF'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: 0 0;
-  background-size: 228px 48px;
-  color: #141414;
-  font-family: "Courier New", Courier, monospace;
-  font-size: 24px;
-  font-weight: 700;
-  line-height: 48px;
-  letter-spacing: calc(60px - 1ch);
-  text-align: left;
+  padding: 0 44px 0 16px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 10px;
+  text-align: center;
   direction: ltr;
   unicode-bidi: isolate;
-  caret-color: transparent;
+  caret-color: #ffffff;
   outline: none;
-  overflow: hidden;
-  transition: filter 0.18s ease;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 #app.enjaz-rtl .mea-field-input {
-  padding-left: calc(24px - 0.5ch);
+  padding: 0 16px 0 44px;
   direction: ltr;
   unicode-bidi: isolate;
 }
@@ -182,28 +171,31 @@ body {
 }
 
 .mea-field-input::placeholder {
-  color: rgba(20, 20, 20, 0.25);
+  color: rgba(255, 255, 255, 0.35);
+  letter-spacing: 6px;
 }
 
 .mea-set-pin-input-wrapper.mea-has-focus .mea-field-input,
 .mea-field-input:focus {
-  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.35));
+  border-color: rgba(255, 255, 255, 0.8);
+  background: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.1);
 }
 
 .mea-set-pin-input-wrapper.mea-is-filled .mea-field-input {
-  filter: none;
+  border-color: rgba(255, 255, 255, 0.65);
 }
 
 .mea-field-input.mea-status-old-incomplete,
 .mea-field-input.mea-status-same-pin,
 .mea-field-input.mea-status-mismatch {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='228' height='48' viewBox='0 0 228 48'%3E%3Crect x='1' y='1' width='46' height='46' rx='9' fill='%23FFFFFF' stroke='%23FF6B7A' stroke-width='2'/%3E%3Crect x='61' y='1' width='46' height='46' rx='9' fill='%23FFFFFF' stroke='%23FF6B7A' stroke-width='2'/%3E%3Crect x='121' y='1' width='46' height='46' rx='9' fill='%23FFFFFF' stroke='%23FF6B7A' stroke-width='2'/%3E%3Crect x='181' y='1' width='46' height='46' rx='9' fill='%23FFFFFF' stroke='%23FF6B7A' stroke-width='2'/%3E%3C/svg%3E");
+  border-color: #ff6b7a !important;
 }
 
 .mea-input-eye-icon {
   position: absolute;
-  top: 36px;
-  right: calc(50% - 146px);
+  top: 34px;
+  right: 12px;
   width: 24px;
   height: 24px;
   display: flex;
@@ -216,7 +208,7 @@ body {
 
 #app.enjaz-rtl .mea-input-eye-icon {
   right: auto;
-  left: calc(50% - 146px);
+  left: 12px;
 }
 
 .mea-input-eye-icon:hover {
@@ -356,8 +348,8 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 14px 12px;
-  gap: 8px;
+  padding: 8px 12px;
+  gap: 6px;
 }
 
 .mea-pin-result {
@@ -413,6 +405,39 @@ body {
   font-size: 12px;
   font-weight: 500;
   color: #aeaeae;
+}
+
+/* Fallback field labels when BFF does not pass fieldNames */
+.mea-field-pan-name:empty::before {
+  content: "Card Number";
+}
+.mea-field-cardholder-name:empty::before {
+  content: "Cardholder Name";
+}
+.mea-field-expiry-name:empty::before {
+  content: "Expiry Date";
+}
+.mea-field-cvv-name:empty::before {
+  content: "CVV";
+}
+#app.enjaz-rtl .mea-field-pan-name:empty::before {
+  content: "رقم البطاقة";
+}
+#app.enjaz-rtl .mea-field-cardholder-name:empty::before {
+  content: "اسم حامل البطاقة";
+}
+#app.enjaz-rtl .mea-field-expiry-name:empty::before {
+  content: "تاريخ الانتهاء";
+}
+#app.enjaz-rtl .mea-field-cvv-name:empty::before {
+  content: "رمز الأمان CVV";
+}
+
+/* Group 16-digit PAN into 4-digit blocks (5325 5841 3083 1555) */
+.mea-pan-char-index-3,
+.mea-pan-char-index-7,
+.mea-pan-char-index-11 {
+  margin-right: 10px;
 }
 
 .mea-show-card-data .mea-field-value {
